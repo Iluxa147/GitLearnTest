@@ -1,0 +1,69 @@
+--- git settings ---
+git -v
+   check version
+git config --global
+   git settings. global to not depend from certain dir using global config file
+git config --list
+   show current config settings
+git config --global core.ignorecase false
+   example for changing config params. This makes files names case censetive
+git init
+   make repo in current folder
+ls .git
+   show content of local repo
+rm -rf .git
+   make current folder non-git
+git status
+   check repo status
+
+--- git files and branches manage ---
+git add <filename.ext>
+   add uncrackable file
+git add --all
+git add .
+   add all current folder
+   adding marks file ready for save, to be committed
+git commit -m "<CommitMsg>"
+   committing fixes changes
+
+Remote repos can be created with github.com
+We can git init new local repo, push current local repo or import from another version control system
+git remote add origin git@github.com:<GitHub nickname>/<LocalGitRepo>.git 
+   connect local and remote repo. origin is a default remote repo name
+git branch -M main
+   rename branch to main
+git push -u origin main 
+   push changes from local to remote repo
+   -u set upstream - connect local and remote branches
+   after this we can see changes at remote repo, at github.com
+   we can use gust <git push> after this command
+git branch
+   at local git repo folder. Show branches at project
+   <*> means we are at this branch
+git branch <NewBranchName>
+   create new branch
+git checkout <BranchName>
+   switch to <BranchName>
+git merge <BranchName_MergeFrom>
+   at branch where we want to merge
+
+Pull Request after task complition to review changes with team.
+It can be made with GitHub at Pull requests section
+
+--- SSH ---
+ls -al ~/.ssh
+   show existed ssh keys
+ssh-keygen -t ed25519 -C "<Comment>"
+   generating new ssh key
+   -t type (generally for public-private pair)
+   -C comment to identify the key
+   after key creation a passphrase can be added to access ssh-key
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519 
+   save key at keychain and make it autofillable at ssh connection
+   ~/.ssh/ is a default folder at creation
+pbcopy < ~/.ssh/id_ed25519.pub 
+   copy public part of SSH key to clipboard. It can be added to GitHub->Settings->SSH->NewSSHKey
+
+
+
+
